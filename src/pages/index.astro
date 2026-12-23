@@ -25,17 +25,17 @@ const locale: keyof Multi = defaultLang;
   <body>
     <main>
       <div
-        class="absolute top-1/2 -translate-y-1/2 w-full text-center text-white"
+        class="absolute top-1/2 -translate-y-1/2 w-full m-0 p-0 text-center text-white"
       >
         <h1 id="glitch" class="enter m-0 p-0 typewriter hidden">Welcome</h1>
         <p class="enter m-0 p-0 typewriter hidden">
           {site.description[locale]}
         </p>
 
-        <ul class="flex items-center justify-center list-none m-0 p-0">
+        <ul class="flex items-center justify-center mr-10">
           {
             Object.entries(languages).map(([lang, label]) => (
-              <li class="flex text-center m-1 enter" aria-label={label}>
+              <li class="flex text-center mx-1 enter" aria-label={label}>
                 <a href={sanitizeRoutes(`/${lang}/`)}>
                   <img
                     src={`/icons/${lang}.svg`}

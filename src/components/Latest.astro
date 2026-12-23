@@ -10,6 +10,7 @@ type Project = CollectionEntry<"portfolio">;
 
 type Combo = {
   title: string;
+  role: string;
   id: string;
   collection: string;
   heroImage: ImageMetadata;
@@ -17,38 +18,44 @@ type Combo = {
 };
 
 // Extract props
-const { sectionTitle = "Latest", numberOfEntries = 3, locale } = Astro.props;
+const {
+  sectionType = "blog",
+  sectionTitle = "Latest",
+  numberOfEntries = 3,
+  locale = "en",
+} = Astro.props;
 
 // Get entries from all collections
-const blogs: Post[] = (await getCollection("blog")).filter((item: Post) =>
-  item.id.startsWith(locale),
-);
-const updates: Project[] = (await getCollection("portfolio")).filter(
-  (item: Project) => item.id.startsWith(locale),
-);
-
-// Join entries
-let items: Combo[] = blogs.map((item) => {
-  return {
-    title: item.data.title,
-    id: item.id,
-    collection: item.collection,
-    heroImage: item.data.heroImage,
-    pubDate: item.data.pubDate,
-  };
-});
-
-items = items.concat(
-  updates.map((item) => {
+let items: Combo[];
+if (sectionType === "blog") {
+  const blogs: Post[] = (await getCollection("blog")).filter((item: Post) =>
+    item.id.startsWith(locale),
+  );
+  items = blogs.map((item) => {
     return {
       title: item.data.title,
+      role: "",
       id: item.id,
       collection: item.collection,
       heroImage: item.data.heroImage,
-      pubDate: item.data.updateDate,  // Force latest update to top w/o having to add update time to blog schema
+      pubDate: item.data.pubDate,
     };
-  }),
-);
+  });
+} else {
+  const projects: Project[] = (await getCollection("portfolio")).filter(
+    (item: Project) => item.id.startsWith(locale),
+  );
+  items = projects.map((item) => {
+    return {
+      title: item.data.title,
+      id: item.id,
+      role: item.data.role,
+      collection: item.collection,
+      heroImage: item.data.heroImage,
+      pubDate: item.data.updateDate, // Force latest update to top w/o having to add update time to blog schema
+    };
+  });
+}
 
 items = items
   .sort((a: Combo, b: Combo) => b.pubDate.valueOf() - a.pubDate.valueOf())
@@ -67,19 +74,12 @@ items = items
             alt={`Thumbnail for post ${item.id}`}
             width={720}
             height={360}
-            class="m-0 p-0 border border-black dark:border-white group-hover:duration-1000 group-hover:shadow-lg group-hover:rounded-t-3xl group-hover:animate-pulse"
+            class="m-0 p-0 border-3 border-double md:border md:border-solid md:border-b-3 dark:border-teal-500 group-hover:duration-1000 group-hover:shadow-lg group-hover:rounded-t-3xl group-hover:animate-pulse"
           />
-          <h3 class="px-2 md:text-base group-hover:underline group-hover:animate-wiggle">
-            <span
-              class={
-                item.collection === "blog" ? "text-pink-600" : "text-green-800"
-              }
-            >
-              {item.collection.toUpperCase() +
-                (item.collection === "blog" && locale === "fi" ? "I" : "")}
-            </span>{" "}
-            &#62; {item.title}
+          <h3 class="px-2 group-hover:underline group-hover:animate-wiggle mt-3">
+            {item.title}{item.role ? <span class="text-sm ml-1">{"(" + item.role + ")"}</span> : ""}
           </h3>
+          
         </a>
       </li>
     ))

@@ -1,0 +1,55 @@
+---
+title: "Topologiq"
+description: "Algorithmic lattice surgery"
+role: "Desarrollador principal"
+locale: "en"
+pubDate: "Apr 11 2026"
+updateDate: "Apr 11 2026"
+heroImage: "@assets/banner-topologiq.webp"
+stack: ["Python"]
+tags: ["digitales"]
+
+---
+
+[Topologiq](https://github.com/tqec/topologiq) es una herramienta para compilar circuitos de computación cuántica tradicionales a sus versiones tolerantes a fallos. Se basa en el "surface code" y en técnicas de "lattice surgery".
+
+## Computación cuántica tolerante a fallos
+
+Los ordenadores clásicos tienen bits. Las computadoras cuánticas tienen cúbits.
+
+Los cúbits son frágiles. La tasa estándar de error en un ordenador clásico que utiliza bits se sitúa en torno a un error por cada mil millones o incluso billones de operaciones.[^1] En cambio, los fabricantes de computadoras cuánticas celebran cuando alcanzan tasas de error del 0,1% (1 error cada 1000). Es una tasa de fallo demasiado alta.
+
+Para hacerle frente a los errores, lo que se trata de hacer es entrelazar los cúbits entre sí de formas inteligentes. Si hay pocos errores y los patrones de entrelazamiento son matemáticamente correctors, es posible detectar y corregir errores.
+
+En términos muy generales (y me arriesgo a recibir un par de correos de odio por expresarlo así), ese es el objetivo de lo que en inglés se llama "lattice surgery": entrelazar cúbits para que las computadoras cuánticas no se "desangren" (desangran información, una analogía que me parece muy acertada).
+
+## Circuito estándar -> ZX -> blockgraph
+
+Topologiq utiliza la conectividad en un gráfico ZX (un tipo de circuito cuántico) para realizar una "lattice surgery" con un resultado topológicamente correcto.
+
+![Resumen animado del proceso de Topologiq](/topologiq-cnots.gif)
+<span className="text-2sm">*Figura 1: Resumen animado de cómo Topologiq compila un pequeño circuito cuántico.*</span>
+
+La herramienta es interoperable con [PyZX](https://github.com/zxcalc/pyzx) y utiliza [qBraid](https://www.qbraid.com/) para permitir el uso de circuitos en cualquier formato compatible con qBraid como, por ejemplo, [Qiskit](https://www.ibm.com/quantum/qiskit) and [pytket](https://github.com/Quantinuum/tket). 
+
+El proceso se aborda mediante un algoritmo "voraz" (greedy) que recorre el gráfico ZX transformando cada nodo (spider) en una pieza "primitiva" de "lattice surgery" posicionada en el espacio-tiempo 3D.
+- Elegir un punto de partida de forma aleatoria o determinista (a elección del usuario).
+- Recorrer el gráfico utilizando una estrategia "breadth-first search" (BFS).
+  - Si el vecino no ha sido visitado:
+    - Posicionamiento: definir posiciones tentativas para cada nuevo nodo/primitiva.
+    - Búsqueda de rutas: determinar cuáles de las posiciones tentativas anteriores permiten rutas topológicamente correctas.
+    - Selección: elegir la mejor de todas las rutas topológicamente correctas disponibles.
+  - Si el vecino fue visitado ya a través de una operación previa:
+    - Encontrar la ruta topológicamente correcta más corta entre el nodo actual y el vecino sin cambiar sus posiciones o tipos.
+  - Repetir hasta que se hayan visitado todas las aristas del gŕafico.
+
+Los resultados, denominados "blockgraphs", pueden utilizarse como "inputs" en TQEC/tqec (https://github.com/tqec/tqec) y, teóricamente, otras herramientas similares.
+
+La herramienta es compatible actualmente con las puertas X, Z y Hadamard.
+
+## Usage/Licensing
+Topologiq se encuentra bajo una licencia de código abierto Apache 2.0. El código está disponible a través de [GitHub](https://github.com/tqec/topologiq).
+
+<br />
+--
+[^1]: Microsoft. n.d. Explore quantum: Quantum error correction. <a href="https://quantum.microsoft.com/en-us/insights/education/concepts/quantum-error-correction" target="_blank">Link</a>.

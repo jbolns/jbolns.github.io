@@ -27,7 +27,7 @@ const stack = ["astro", "js", "typescript", "mdx", "tailwind", "threejs"];
       <p class="intersect text-2xl">
         I am <strong><span class="italic">J</span></strong>, a <strong
           ><span class="italic">radically multidisciplinary</span></strong
-        > individual with experience in academia, analytics, and software development.
+        > individual with experience in research, analytics, and software development.
       </p>
     </div>
 
@@ -102,7 +102,11 @@ const stack = ["astro", "js", "typescript", "mdx", "tailwind", "threejs"];
   </section>
 
   <section>
-    <Latest sectionTitle="Latest" numberOfEntries={6} locale={locale} />
+    <Latest sectionType = "portfolio", sectionTitle="Portfolio" numberOfEntries={3} locale={locale} />
+  </section>
+
+  <section>
+    <Latest sectionType = "blog", sectionTitle="Blog" numberOfEntries={6} locale={locale} />
   </section>
 
   <section class="intersect">
