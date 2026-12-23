@@ -68,7 +68,7 @@ pre code .line {
 	padding: 2em;
 }
 
-pre code .line:first {
+pre code ::first {
 	margin-top: 2em;
 }
 
