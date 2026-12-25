@@ -62,7 +62,7 @@ items = items
   .slice(0, numberOfEntries);
 ---
 
-<h2 class="intersect">{sectionTitle}</h2>
+<h3 class="intersect text-3xl m-0 mt-14">{sectionTitle}</h3>
 
 <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 list-none ml-0 mt-5 md:mx-5">
   {
@@ -76,9 +76,9 @@ items = items
             height={360}
             class="m-0 p-0 border-3 border-double md:border md:border-solid md:border-b-3 dark:border-teal-500 group-hover:duration-1000 group-hover:shadow-lg group-hover:rounded-t-3xl group-hover:animate-pulse"
           />
-          <h3 class="px-2 group-hover:underline group-hover:animate-wiggle mt-3">
-            {item.title}{item.role ? <span class="text-sm ml-1">{"(" + item.role + ")"}</span> : ""}
-          </h3>
+          <h4 class="px-2 group-hover:underline group-hover:animate-wiggle mt-3">
+            {item.title}
+          </h4>
           
         </a>
       </li>
