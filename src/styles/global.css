@@ -384,6 +384,11 @@ section.footnotes ol {
 		content: "";
 	}
 
+article.post ul {
+		list-style-type: disc;
+		margin-left: 2.5em;
+	}
+
 	section p a,
 	article.post a {
 		text-decoration: underline;

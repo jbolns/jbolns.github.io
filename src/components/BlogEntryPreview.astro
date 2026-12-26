@@ -7,7 +7,6 @@ import LogoRender from "./LogoRender.astro";
 // Get post info as props
 const { post, locale } = Astro.props;
 const labels = post.collection === "blog" ? post.data.tags : post.data.stack;
-const role = post.collection === "portfolio" ? post.data.role : null;
 ---
 
 <li
@@ -33,9 +32,7 @@ const role = post.collection === "portfolio" ? post.data.role : null;
 		<h2
 			class="group-hover:underline group-hover:animate-wiggle text-2xl mt-0!"
 		>
-			{post.data.title}{
-				role ? <span class="text-sm ml-1">{"(" + role + ")"}</span> : ""
-			}
+			{post.data.title}
 		</h2>
 	</a>
 </li>
