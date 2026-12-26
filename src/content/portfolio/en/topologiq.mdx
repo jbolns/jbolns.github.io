@@ -1,6 +1,6 @@
 ---
 title: "Topologiq"
-description: "Lattice surgery algorítmica"
+description: "Algorithmic lattice surgery"
 role: "Lead developer"
 locale: "en"
 pubDate: "Apr 11 2026"
@@ -11,44 +11,50 @@ tags: ["coding"]
 
 ---
 
-[Topologiq](https://github.com/tqec/topologiq) is tool to compile traditional quantum computing circuits into their fault-tolerant versions. It is based on the surface code and lattice surgery.
+[Topologiq](https://github.com/tqec/topologiq) is a logical compiler for the surface code.
 
-## Fault-tolerant quantum computing
+## Lattice surgery
 
 Classical computers have bits. Quantum computers have qubits.
 
-Qubits are fragile. The standard rate of failure in a classical computer that uses bits stands at about one error per BILLION or even TRILLION operations.[^1] In constrast, quantum computer manufacturers celebrate when their computers achieve error rates of 0.1% (1 error every 1000). That's too high a rate of failure.
+Qubits are fragile. The standard rate of failure in a classical computer that uses bits stands at about one error per BILLION or even TRILLION operations.[^1] In constrast, quantum computer manufacturers celebrate when their computers achieve error rates of 0.1% (1 error every 1000).
 
-What the field is trying to do to go around the existence of errors in the machine is to sort of interweave qubits together in smart ways. If there are few errors and the interweaving patterns are mathematically sound, it becomes possible to detect and correct errors. 
+That's too high a rate of failure.
 
-In very broad terms (and I'm risking a couple hate emails by putting it like this), that's what lattice surgery is all about: interweaving qubits together so quantum computers don't bleed out (they bleed out information, an analogy I find apt).
+To go around the existence of errors, you can interweave qubits. If the interweaving is mathematically sound and there are sufficiently few errors, it becomes possible to detect and, thereby, correct errors.
 
-## Standard circuit -> ZX -> blockgraph
+That's what lattice surgery is all about, sort of: interweaving qubits so quantum computers don't bleed out information.
 
-Topologiq uses the connectivity in (a type of quantum circuit known as) a ZX graph to produce a topologically-correct lattice surgery.
+## Surface code
+There are many ways to interweave qubits. The surface code is a specific pattern for interweaving qubits, one of the leading patterns.
+
+Topologiq specialises in the surface code.
+
+As a logical compiler, it performs one of the first tasks needed in a fault-tolerant (FT) compilation pipeline: compiling the input circuit into a computation/diagram compatible with the target error correction.
+
+## Input circuit -> ZX -> blockgraph
+Topologiq uses the connectivity in a type of quantum circuit known as a *ZX graph* to produce a topologically-correct lattice surgery.
+
+The tool is interoperable with [PyZX](https://github.com/zxcalc/pyzx) and uses [qBraid](https://www.qbraid.com/) to convert circuits in any qBraid-supported format (e.g. [Qiskit](https://www.ibm.com/quantum/qiskit) and [pytket](https://github.com/Quantinuum/tket)) into PyZX graphs. 
+
+Then, lattice surgery is approached using a "greedy" algorithm that traverses the graph of the input circuit transforming each spider into an equivalent [lattice surgery primitive](https://tqec.github.io/tqec/user_guide/terminology.html) positioned in 3D space-time.
 
 ![Animated summary of an algorithmic lattice surgery using Topologiq](/topologiq-cnots.gif)
 <span className="text-2sm">*Figure 1: Animated summary of how Topologiq compiles a small quantum circuit.*</span>
 
-The tool is interoperable with [PyZX](https://github.com/zxcalc/pyzx) and uses [qBraid](https://www.qbraid.com/) to enable usage of circuits in any qBraid-supported format such as, for instance, [Qiskit](https://www.ibm.com/quantum/qiskit) and [pytket](https://github.com/Quantinuum/tket). 
+Outputs, called "blockgraphs" can be used in subsequent steps of a FT-pipeline. As such, Topologiq's outputs are compatible with [TQEC/tqec](https://github.com/tqec/tqec) and, theoretically, other similar tools.
 
-Lattice surgery is approached using a "greedy" algorithm that traverses the ZX graph transforming each spider into an equivalent lattice surgery "primitive" positioned in 3D space-time.
-- Pick a starting point randomly or deterministically (per user choice).
-- Traverse the graph using a breadth-first search (BFS) strategy.
-  - If neighbour has not been visited:
-    - Positioning: define tentative positions for each new spider/primitive.
-    - Pathfinding: determine which of the above tentative positions allow topologically-correct paths.
-    - Value function: choose best of all available topologically-correct paths.
-  - If neighbour was visited via a different edge:
-    - Find the shortest topologically-correct path between current and neighbour without changing their positions or kinds.
-  - Repeat until there are no more edges.
+## Gate support
 
-Outputs, called "blockgraphs", can be used as inputs for TQEC/tqec (https://github.com/tqec/tqec) and, theoretically, other similar tools.
-
-The tool currently supports X, Z, and Hadamard gates and is specific to the surface code.
+Topologiq supports the following gate set and combinations thereof:
+- Clifford: X, Z, I, CNOT, CZ, Hadamard, Y, S.
+- Non-clifford: T-gate (via a combination of cultivation and X/Y conditional blocks).
 
 ## License
-Topologiq is released under an Apache 2.0 open source license. The code is available via [GitHub](https://github.com/tqec/topologiq).
+Topologiq is released under an Apache 2.0 open source license.
+
+## Code
+The code is available via [GitHub](https://github.com/tqec/topologiq).
 
 <br />
 --
