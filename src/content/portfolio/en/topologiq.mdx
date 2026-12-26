@@ -30,9 +30,9 @@ There are many ways to interweave qubits. The surface code is a specific pattern
 
 Topologiq specialises in the surface code.
 
-As a logical compiler, it performs one of the first tasks needed in a fault-tolerant (FT) compilation pipeline: compiling the input circuit into a computation/diagram compatible with the target error correction.
+As a logical compiler, it performs one of the first tasks needed in a fault-tolerant (FT) compilation pipeline: compiling the input circuit into a computation/diagram compatible with error correction using the surface code.
 
-## Input circuit -> ZX -> blockgraph
+## Input circuit -> ZX -> BlockGraph
 Topologiq uses the connectivity in a type of quantum circuit known as a *ZX graph* to produce a topologically-correct lattice surgery.
 
 The tool is interoperable with [PyZX](https://github.com/zxcalc/pyzx) and uses [qBraid](https://www.qbraid.com/) to convert circuits in any qBraid-supported format (e.g. [Qiskit](https://www.ibm.com/quantum/qiskit) and [pytket](https://github.com/Quantinuum/tket)) into PyZX graphs. 
