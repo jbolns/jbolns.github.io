@@ -6,7 +6,7 @@ import { site } from "@i18n/sections";
 
 // ACTIONS
 // Get props, incl. locale
-const { title, description, locale, pubDate, updateDate, heroImage, role } = Astro.props;
+const { title, description, locale, pubDate, updateDate, heroImage, role, status } = Astro.props;
 
 ---
 
@@ -27,6 +27,17 @@ const { title, description, locale, pubDate, updateDate, heroImage, role } = Ast
 							: locale === "es"
 							? `Rol: ${role}. `
 							: `Rooli: ${role}. `}
+					</span>
+				</>
+			)}
+			{status && (
+				<>
+					<span>
+						{locale === "en"
+							? `Status: ${status}. `
+							: locale === "es"
+							? `Estado: ${status}. `
+							: `Tila: ${status}. `}
 					</span>
 				</>
 			)}
