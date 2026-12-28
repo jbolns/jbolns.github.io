@@ -1,29 +1,69 @@
 ---
 title: "XAI"
 description: "A conceptual module to facilitate the planning and communication of explainable/interpretable artificial intelligence (XAI) efforts"
+role: "Creator"
+status: "Active"
 locale: "en"
 pubDate: "May 17 2024"
-updateDate: "Aug 09 2024"
+updateDate: "Dec 26 2026"
 heroImage: "@assets/banner-xai.webp"
 stack: ["AI", "Digital ethics"]
 tags: ["coding"]
 
 ---
 
-A conceptual module to facilitate the planning and communication of explainable/interpretable artificial intelligence (XAI) efforts.
-
-This project is currently under development. A progress snapshot is available [here](#).
+A risk-driven framework (specifically, a risk pyramid) to translate AI explainability (XAI) efforts into a clear roadmap.
 
 ## Justification
-There is currently a lot of interest in making AI more explainable (think summary – insight into causes and outcomes) and/or interpretable (think translation – detailed insight into the logic and process).
+There is a wide range of techniques by which to achieve a degree of AI explainability and/or interpretability. From decision trees, Grad-CAM (Gradient-weighted Class Activation Mapping), SHAP (SHapley Additive exPlanations), LIME (Local Interpretable Model-agnostic Explanations), to newer foundation-model approaches, including mechanistic interpretability techniques such as sparse autoencoders (SAEs) and faithfulness evaluation techniques like groundedness and attribution checks.
 
-There are techniques by which to achieve a degree of AI explainability and/or interpretability, such as decision trees, Grad-CAM (Gradient-weighted Class Activation Mapping ), SHAP (SHapley Additive exPlanations), and LIME (Local Interpretable Model-agnostic Explanations), amongst others.
+There are also frameworks to guide the broader AI risk lifecycle. Salient examples include the NIST AI RMF (an iterative, evidence-driven risk loop), ISO/IEC 42001 (an auditable management system), and MITRE's AI Maturity Model (holistic capability and transformation criteria), alongside existing and emerging statutory frameworks such as the EU AI Act and accompanying standards such as EN 18286.
 
-What is not so clear is the process and extent by which these techniques deliver explainability/interpretability, nor the timelines involved.
+What is not clear to me is whether there are enough resources to facilitate communication of the techniques in the first paragraph, especially against standardisation or conformity expectations arising as a result of the type of voluntary frameworks and regulatory regimes in the second paragraph.
 
-I am therefore developing a conceptual model that helps to more easily plan and communicate efforts to make AI more explainable and/or interpretable.
+## Challenge
+The core challenge, I believe, is scalability; specifically, turning heterogeneous low-level inputs into a consistent picture that remains valid as the system grows from one or a few low-level tasks, features, units, or agents into interlocking workflows or multi-agent setups. 
 
-To be clear, my goal in this project is not to make AI more explainable or interpretable. That's what the techniques I mentioned and others are for. My goal in this project is to create a resource that helps AI developers and implementers plan and/or communicate XAI efforts. 
+Over-specificity is a trap to avoid: a technique that explains a single type of process will naturally not work to explain other processes. 
 
-## Status
-This project is currently under development, with a low priority mainly because I want to think about it thoroughly.
+Yet, aggregation (and by extension slicing and comparison) requires a *yardstick* that holds across low-level units. 
+
+## Taxonomy
+The taxonomy represented as a risk pyramid in Figure 1, aims to contribute to solving this challenge.
+
+As depicted, it combines the following parameterisable categories and a tunable threshold for inclusion into the "upper" level of each axis to accommodate varying tolerances across companies, organisations, agencies, and regulatory regimes:
+- ***ex-post:*** explaining outcomes after inference (with or without extra-compute)
+- ***ex-ante:*** forecasting outcomes before inference using exact *or* coarse (cleavage/heuristics) rules or structure (retroactive case data allowed), up to a margin of error tied to tunable tolerance thresholds
+- ***batch:*** global or cohort-level explanations via statistical aggregates
+- ***instance:*** case-level explanation for a single input, up to a maximum number of exceptions tied to tunable tolerance thresholds
+- ***explainability:*** meaningful insights nonetheless constituting a representation of causes or dynamics rather than step-by-step traces
+- ***interpretability:*** detailed insight into the logic and granular processing, i.e., logic, thresholds, and granular processing (at the extreme, determinism), up to a given fidelity/completeness tied to the tunable tolerance thresholds.
+
+<br/>
+![XAI risk pyramid.](/xai-journeys-prelim-pyramid.webp)
+<div className="text-2sm ms-4 mb-14 mt-0 font-bold">*Figure 1: XAI journeys – foundational risk pyramid.*</div>
+
+Its fundamental goal is to express an AI unit's level of explainability through parameters that different AI units can fill irrespective of their type and chosen explainability method, while enabling meaningful comparison and aggregation across units or even the entire system.
+
+Additionally, however, the taxonomy is also conceived as a roadmap useful in tracing the historical trajectory or planned progression of the explainability of a unit, group of units, or system.
+
+For instance, in Figure 2, a hypothetical journey using SHAP is shown as an abbreviated sequence of steps (recall that journeys are meant to describe the actual progression of a unit as opposed to a universal trajectory guaranteed to arise when using a specific technique):
+- Starting from an unexplained baseline
+- A first SHAP attempt is carried out imperfectly and yields a cohort-level post-hoc picture (ex-post, batch, explainable) 
+- A revised SHAP attempt improves coverage to meet the case-level threshold, while causal SHAP sharpens the underlying reasoning (ex-post, instance, explainable)
+- SHAP-informed feature selection and tuning allows resetting the unit into a simpler, pre-inference rule-backed setup at the cohort level (ex-ante, batch, interpretable or ex-ante, batch, explainable if thresholds are narrowly missed). 
+
+<br/>
+![XAI journey (SHAP abbreviated).](/xai-journeys-prelim-shap-abbreviated.webp)
+<div className="text-2sm ms-4 mb-14 mt-0 font-bold">*Figure 2: XAI journeys – A journey by a hypothetical unit using SHAP (abbreviated).*</div>
+
+And, if so desired, as depicted below in Figure 3, the journey can also be placed in context by maintaining it inside the full pyramid.
+
+<br/>
+![XAI journey (SHAP).](/xai-journeys-prelim-shap.webp)
+<div className="text-2sm ms-4 mb-14 mt-0 font-bold">*Figure 3: XAI journeys – A journey by a hypothetical unit using SHAP.*</div>
+
+## Next steps
+The taxonomy above was originally conceived as a communication artifact. Having built a codebase as complex as [Topologiq](../topologiq), I now believe the taxonomy could potentially be delivered as a machine-readable spec to serve as verifiable evidence within conformity assessments.
+
+Whether I do that, or not, well, that's an entirely different question... It's a lot of work!

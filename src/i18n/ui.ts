@@ -1,7 +1,7 @@
 // THIS FILE IS FOR LANGUAGE DEFAULTS AND TOP-LEVEL NAVIGATION
 
 // IMPORTS
-import type { Multi, Links, Misc } from "@types"
+import type { Multi, Links, Misc } from "src/types.ts"
 
 
 // ALL LANGUAGES
@@ -127,7 +127,7 @@ export const cvStrings: Misc = {
     es: "Este CV es interactivo. Selecciona una industria. El CV se adaptará a tu selección",
     fi: "Tämä CV on interaktiivinen. Valitse toimialan painopiste ja CV mukautuu."
   },
-  experience: {
+  cv: {
     en: "Experience",
     es: "Experiencia",
     fi: "Työkokemus"

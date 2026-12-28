@@ -1,4 +1,4 @@
-import type { Multi } from "@types"
+import type { Multi } from "src/types.ts"
 // Routes to re-direct users to equivalent page when they change language using language picker
 
 
@@ -25,5 +25,6 @@ export const routes: Multi[] = [
   { en: "rethink-voluntary-governance", es: "reevaluar-gobernanza-voluntaria", fi: "uudelleentarkastelu-vapaaehtoinen-hallinto" }, // Blog
   { en: "safeguards-matter", es: "salvaguardas-institucionales", fi: "instituutiot-ovat-tarkeita" }, // Blog
   { en: "dynamic-langs", es: "barra-lenguaje-dinamica", fi: "" }, // Blog
+  { en: "accidentally-quantum", es: "accidentes-cuanticos", fi: "kvanttimatka" }, // Blog
   //{ en: "", es: "", fi: "" }, // Blog
 ]

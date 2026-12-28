@@ -1,7 +1,7 @@
 ---
 // IMPORTS
-import type { Multi } from "@types";
-import { ViewTransitions } from "astro:transitions";
+import type { Multi } from "src/types.ts";
+import { ClientRouter } from "astro:transitions";
 import BaseHead from "@components/BaseHead.astro";
 import { languages, defaultLang } from "@i18n/ui";
 import { sanitizeRoutes } from "@i18n/utils";
@@ -20,22 +20,22 @@ const locale: keyof Multi = defaultLang;
       pageTitle="Welcome"
       locale={locale}
     />
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body>
     <main>
       <div
-        class="absolute top-1/2 -translate-y-1/2 w-full text-center text-white"
+        class="absolute top-1/2 -translate-y-1/2 w-full m-0 p-0 text-center text-white"
       >
         <h1 id="glitch" class="enter m-0 p-0 typewriter hidden">Welcome</h1>
         <p class="enter m-0 p-0 typewriter hidden">
           {site.description[locale]}
         </p>
 
-        <ul class="flex items-center justify-center list-none m-0 p-0">
+        <ul class="flex items-center justify-center mr-10">
           {
             Object.entries(languages).map(([lang, label]) => (
-              <li class="flex text-center m-1 enter" aria-label={label}>
+              <li class="flex text-center mx-1 enter" aria-label={label}>
                 <a href={sanitizeRoutes(`/${lang}/`)}>
                   <img
                     src={`/icons/${lang}.svg`}
@@ -50,11 +50,13 @@ const locale: keyof Multi = defaultLang;
       </div>
       <div
         id="simple"
-        class="absolute top-0 flex justify-center -z-20 w-[100%] overflow-hidden mx-auto h-[100vh] bg-black"
+        class="absolute top-0 flex justify-center -z-20 w-full overflow-hidden mx-auto h-screen bg-black"
       >
         <span class="quad w-full h-[150vh] rounded-full animate-appear"></span>
       </div>
     </main>
   </body>
 </html>
-<script src="styles/global.js"></script>
+<script>
+  import "../styles/global.js";
+</script>

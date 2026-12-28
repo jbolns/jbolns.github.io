@@ -6,7 +6,7 @@ import { site } from "@i18n/sections";
 
 // ACTIONS
 // Get props, incl. locale
-const { title, description, locale, pubDate, updateDate, heroImage } = Astro.props;
+const { title, description, locale, pubDate, updateDate, heroImage, role, status } = Astro.props;
 
 ---
 
@@ -19,8 +19,30 @@ const { title, description, locale, pubDate, updateDate, heroImage } = Astro.pro
 >
 	<article class="post">
 		<div class="-mt-10 mb-10">
+			{role && (
+				<>
+					<span>
+						{locale === "en"
+							? `Role: ${role}. `
+							: locale === "es"
+							? `Rol: ${role}. `
+							: `Rooli: ${role}. `}
+					</span>
+				</>
+			)}
+			{status && (
+				<>
+					<span>
+						{locale === "en"
+							? `Status: ${status}. `
+							: locale === "es"
+							? `Estado: ${status}. `
+							: `Tila: ${status}. `}
+					</span>
+				</>
+			)}
 			{updateDate ? <span>{locale === "en" ? "Last update" : locale === "es" ? "Última actualización": "Päivitetty"}</span> : ""}
-			<FormattedDate date={updateDate ? updateDate : pubDate} />
+			<FormattedDate date={updateDate ? updateDate : pubDate} />.
 		</div>
 		<slot />
 		

@@ -1,6 +1,6 @@
 ---
 // IMPORTS
-import type { Multi } from "@types";
+import type { Multi } from "src/types.ts";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import LogoRender from "@components/LogoRender.astro";
 import Latest from "@components/Latest.astro";
@@ -25,89 +25,54 @@ const stack = ["astro", "js", "typescript", "mdx", "tailwind", "threejs"];
   <section class="homepage">
     <div>
       <p class="intersect text-2xl">
-        ¡Hola! Soy <span class="italic">José</span>, <strong>
-          <span class="">desarrollador y analista</span></strong
-        > con 3+ años de experiencia en desarrollo de software 5+ (adicionales) en
-        investigación y análisis.
+        ¡Hola! Soy{" "}
+        <strong>
+          <em>J</em>
+        </strong>
+        , una persona radicalmente multidisciplinaria con experiencia en
+        investigación, análisis, y desarrollo de software.
       </p>
-    </div>
-
-    <div class="md:flex gap-2 intersect py-5">
-      <div
-        class="w-full md:bg-gray-800 md:dark:bg-gray-900 md:text-white md:border md:border-teal-300 md:dark:border-white md:border-solid md:dark:border-dotted md:p-5"
-      >
-        <h3 class="underline md:no-underline">
-          Servicios de programación "freelance"
-        </h3>
-        <p class="text-sm my-1 text-black">
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#Fullstack</span
-          >
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#IA</span
-          >
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#SostenibilidadDigital</span
-          >
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#SoftwarePersonalisado</span
-          >
-        </p>
-        <p class="inline md:block">
-          Vendo soluciones, no solamente código. El código es un medio para
-          ayudarte a alcanzar tus objetivos.
-        </p>
-        <p class="inline">
-          Da <a href="/servicios/es">click aquí</a> para la lista completa de servicios.
-        </p>
-      </div>
-
-      <div
-        class="mt-5 md:mt-0 w-full md:bg-gray-800 md:dark:bg-gray-900 md:text-white md:border md:border-teal-300 md:dark:border-white md:border-solid md:dark:border-dotted md:p-5"
-      >
-        <h3 class="underline md:no-underline">Servicios estratégicos</h3>
-        <p class="text-sm my-1 text-black">
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#Estrategia</span
-          >
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#Planeamiento</span
-          >
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#Diseño</span
-          >
-          <span class="py-1 px-2 bg-teal-300 rounded-md border border-black"
-            >#Implementación</span
-          >
-        </p>
-        <p class="inline md:block">
-          Cómo Economista Políticode profesión, puedo apreciar tus retos desde,
-          ambas, una perspectiva técnica y comercial. Esto ayuda a desarrollar
-          soluciones que de verdad se ajusten a tus necesidades.
-        </p>
-        <p class="inline">
-          <a href={"mailto:hello@josebolanos.xyz"} target="_blank"
-            >Contáctame</a
-          > para aprender más sobre mí.
-        </p>
-      </div>
+      <p class="intersect text-2xl">
+        Actualmente, estoy bastante involucrado en la computación cuántica. Y
+        experimentando con IA agéntica.
+      </p>
+      <p class="intersect">
+        Consulta{" "}
+        <span class="highlight c3">
+          <a href="/services/es/">servicios</a>
+        </span>{" "}
+        para la oferta corporativa.
+      </p>
     </div>
 
     <br />
     <span>
-      <p class="intersect"><strong>Sitio hecho con:</strong></p>
-      <span class="flex flex-wrap"
-        >{
-          stack.map((item: string) => (
-            <LogoRender label={item} locale={locale} />
-          ))
-        }</span
-      >
+      <p class="intersect">
+        <strong>Sitio web hecho con:</strong>
+      </p>
+      <span class="flex flex-wrap">
+        {stack.map((item: string) => (
+          <LogoRender label={item} locale={locale} />
+        ))}
+      </span>
     </span>
   </section>
 
   <section>
-    <Latest sectionTitle="Últimas novedades" numberOfEntries={6} locale={locale} />
+    <h2>Últimas novedades</h2>
+    <Latest
+      sectionType="portfolio"
+      sectionTitle="Proyectos"
+      numberOfEntries={3}
+      locale={locale}
+    />
+
+    <Latest
+      sectionType="blog"
+      sectionTitle="Blog"
+      numberOfEntries={6}
+      locale={locale}
+    />
   </section>
 
   <section class="intersect">

@@ -1,0 +1,60 @@
+---
+title: "Topologiq"
+description: "Algorithmic lattice surgery"
+role: "Lead developer"
+status: "Aktiivinen"
+locale: "fi"
+pubDate: "Apr 11 2026"
+updateDate: "Dec 26 2026"
+heroImage: "@assets/banner-topologiq.webp"
+stack: ["Python"]
+tags: ["koodaus"]
+
+---
+
+[Topologiq](https://github.com/tqec/topologiq) on looginen kääntäjä pintakoodille (*surface code*).
+
+## Lattice surgery
+Tavallisilla tietokoneilla on bittejä. Kvanttitietokoneilla on kubitteja.
+
+Kubitit ovat hauraita. Bittejä käyttävän tietokoneen tyypillinen virhemarginaali on noin yksi virhe MILJARDA tai jopa BILJOONAA operaatiota kohden.[^1] Sen sijaan kvanttitietokoneiden valmistajat juhlivat, kun heidän tietokoneensa saavuttavat 0,1 %:n virhemarginaalin (yksi virhe jokaista tuhatta operaatiota kohden).
+
+Virhemmarginaali on aivan liian korkea.
+
+Virheiden välttämiseksi kubitteja voidaan lomittaa yhteen. Jos lomittaminen on matemaattisesti pitävää ja virheitä on riittävän vähän, virheiden havaitseminen ja siten myös niiden korjaaminen on mahdollista.
+
+Juuri tästä *lattice surgery* -menetelmässä on kyse – kubittien lomittamisesta yhteen niin, ettei kvanttitietokoneista vuoda ulos informaatiota.
+
+## "Surface code"
+Kubittien lomittamiseen on monia tapoja. Pintakoodi on yksi keskeisimmistä ja johtavista tavoista järjestää kubitit.
+
+Topologiq on erikoistunut pintakoodiin.
+
+Loogisena kääntäjänä se suorittaa yhden vikasietoisen (fault-tolerant, FT) laskentaputken ensimmäisistä vaiheista: kääntää syötepiirin kohdevirheenkorjauksen kanssa yhteensopivaksi laskennaksi tai kaavioksi.
+
+## Syötepiiri -> ZX -> blockgraph
+Topologiq hyödyntää *ZX-kaaviona* tunnetun kvanttipiirin yhteyksiä tuottaakseen topologisesti oikean *lattice surgery* -rakenteen.
+
+Työkalu on yhteentoimiva [PyZX](https://github.com/zxcalc/pyzx):n kanssa ja käyttää [qBraid](https://www.qbraid.com/):ia muuntaakseen minkä tahansa qBraid-tuetun formaatin piirit (esim. [Qiskit](https://www.ibm.com/quantum/qiskit) ja [pytket](https://github.com/Quantinuum/tket)) PyZX-kaavioiksi.
+
+Tämän jälkeen *lattice surgery* toteutetaan algoritmilla, mikä kulkee syötepiirin kaavion läpi muuntaen jokaisen solmun vastaavaksi [lattice surgery -alkeisrakenteeksi](https://tqec.github.io/tqec/user_guide/terminology.html), joka on sijoitettu 3D-aika-avaruuteen.
+
+![Animoitu yhteenveto Topologiq-algoritmilla tehdystä lattice surgery -operaatiosta](/topologiq-cnots.gif)
+<span className="text-2sm">*Kuva 1: Animoitu yhteenveto siitä, kuinka Topologiq kääntää pienen kvanttipiirin.*</span>
+
+Tulokset, joita kutsutaan nimellä "blockgraphs", voidaan käyttää FT-putken myöhemmissä vaiheissa. Sellaisenaan Topologiq-tulokset ovat yhteensopivia [TQEC/tqec](https://github.com/tqec/tqec):n ja teoriassa myös muiden vastaavien työkalujen kanssa.
+
+## Porttituki
+Topologiq tukee seuraavia portteja ja niiden yhdistelmiä:
+- Clifford: X, Z, I, CNOT, CZ, Hadamard, Y, S.
+- Non-clifford: T-gate (hyödyntäen *cultivation*- ja X/Y-ehtolohkojen yhdistelmää).
+
+## Lisenssi
+Topologiq on julkaistu avoimen lähdekoodin Apache 2.0 -lisenssillä.
+
+## Koodi
+Koodi on saatavilla [GitHubissa](https://github.com/tqec/topologiq).
+
+<br />
+--
+[^1]: Microsoft. n.d. Explore quantum: Quantum error correction. <a href="https://quantum.microsoft.com/en-us/insights/education/concepts/quantum-error-correction" target="_blank">Link</a>.

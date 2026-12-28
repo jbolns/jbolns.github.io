@@ -1,5 +1,5 @@
 // This file is for general info and descriptions for the different sections of the website
-import type { Site, Sections, CVEntry, ServicesCats } from "@types"
+import type { Site, Sections, CVEntry, ServicesCats } from "src/types.ts"
 
 // KEY SITE INFORMATION
 export const site: Site = {
@@ -9,9 +9,9 @@ export const site: Site = {
     fi: "Dr J"
   },
   description: {
-    en: "Developer. Analyst. Political Economist.",
-    es: "Programador. Analista. Economista Político.",
-    fi: "Koodaaja. Analyytikko. Poliittinen taloustieteilijä."
+    en: "Radically multidisciplinary. Developer. Analyst. ",
+    es: "Programador. Analista. Tico.",
+    fi: "Koodaaja. Analyytikko."
   },
   author: {
     en: "Dr J",
@@ -133,6 +133,34 @@ export const degrees: CVEntry[] = [
 
 // DIPLOMAS & CERTIFICATIONS
 export const certifications: CVEntry[] = [
+  {
+    name: { en: "Mathematics for Machine Learning", es: "Matemáticas para Machine Learning", fi: "Mathematics for Machine Learning" },
+    place: { en: "Imperial College (Online)", es: "Imperial College (Online)", fi: "Imperial College (Online)" },
+    enddate: 2026,
+    contents: { en: "Linear algebra; Multivariate calculus; PCA", es: "Algebra linear; Cálculo multivariable; PCA", fi: "Linear algebra; Multivariate calculus; PCA" },
+    tags: ["coding"]
+  },
+  {
+    name: { en: "Introduction to Quantum Information", es: "Introducción a la Información Cuántica", fi: "Introduction to Quantum Information" },
+    place: { en: "KAIST (Online)", es: "KAIST (Online)", fi: "KAIST (Online)" },
+    enddate: 2025,
+    contents: { en: "Quantum information; Quantum computing", es: "Teoría de información cuántica; Computación cuántica", fi: "Quantum information; Quantum computing" },
+    tags: ["coding"]
+  },
+  {
+    name: { en: "Advanced Python Programming", es: "Programación Python Avanzada", fi: "Advanced Python Programming" },
+    place: { en: "Univ. Helsinki (Online)", es: "Univ. Helsinki (Online)", fi: "Helsingin Yliopisto (Online)" },
+    enddate: 2025,
+    contents: { en: "Python", es: "Python", fi: "Python" },
+    tags: ["coding", "academia"]
+  },
+  {
+    name: { en: "Python Programming", es: "Programación Python", fi: "Python Programming" },
+    place: { en: "Univ. Helsinki (Online)", es: "Univ. Helsinki (Online)", fi: "Helsingin Yliopisto (Online)" },
+    enddate: 2024,
+    contents: { en: "Python", es: "Python", fi: "Python" },
+    tags: ["coding", "academia"]
+  },
   {
     name: { en: "Full Stack Open", es: "Full Stack Open", fi: "Full Stack Open" },
     place: { en: "Univ. Helsinki (Online)", es: "Univ. Helsinki (Online)", fi: "Helsingin Yliopisto (Online)" },
